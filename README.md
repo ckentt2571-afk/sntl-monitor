@@ -25,8 +25,10 @@ The initial SNTL repository documents five verification cases observed on
 
 ## Existing SNTL endpoints
 
-The monitor checks the documented agent card on each public rail host, and
-runs the ID verification cases only on the attestation rail:
+The monitor checks the standardized `/.well-known/agent-card.json` discovery
+document on each public rail host and runs the ID verification cases only on
+the attestation rail. Agent cards may use the A2A 1.0
+`supportedInterfaces` shape or the legacy v0.x top-level URL/transport fields:
 
 | Rail | URL |
 |---|---|
