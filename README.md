@@ -109,15 +109,15 @@ Each run produces a stable, machine-readable object:
 }
 ```
 
-## Suggested automation
+## Automation
 
-The planned GitHub Actions workflow should:
+The GitHub Actions workflow can be run manually or runs every six hours. Each
+run builds and tests the project, probes the configured rails, and uploads its
+JSON report as a 90-day workflow artifact. A failed or drifted probe fails the
+workflow while still attempting to upload its report.
 
-1. run every six hours
-2. probe all configured rail hosts
-3. append a signed or checksummed result artifact
-4. open or update an issue on a sustained failure
-5. publish a static dashboard summary
+Automatic issue creation, signed/checksummed history, and a published dashboard
+are future improvements; the current workflow does not claim to provide them.
 
 Automation must never include secrets in fixtures or report bodies.
 

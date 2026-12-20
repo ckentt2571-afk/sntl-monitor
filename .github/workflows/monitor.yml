@@ -20,3 +20,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Probe SNTL rails
+        run: npm run dev > results/monitor-report.json
+      - name: Upload monitor report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sntl-monitor-${{ github.run_id }}
+          path: results/monitor-report.json
+          if-no-files-found: warn
+          retention-days: 90
