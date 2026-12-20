@@ -1,0 +1,8 @@
+{
+  "name": "empty-path",
+  "input": "",
+  "expectedStatus": 404,
+  "expectedBody": {
+    "error": "NOT_FOUND"
+  }
+}

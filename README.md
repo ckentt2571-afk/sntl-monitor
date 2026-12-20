@@ -25,7 +25,8 @@ The initial SNTL repository documents five verification cases observed on
 
 ## Existing SNTL endpoints
 
-The probe configuration targets these public rail hosts:
+The monitor checks the documented agent card on each public rail host, and
+runs the ID verification cases only on the attestation rail:
 
 | Rail | URL |
 |---|---|
