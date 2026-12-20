@@ -1,0 +1,8 @@
+{
+  "name": "malformed-id",
+  "input": "not-a-fingerprint!!",
+  "expectedStatus": 400,
+  "expectedBody": {
+    "error": "INVALID_FORMAT"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "wallet-no-record",
+  "input": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+  "expectedStatus": 200,
+  "expectedBody": {
+    "exists": false
+  }
+}

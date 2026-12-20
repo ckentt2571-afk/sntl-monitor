@@ -1,0 +1,9 @@
+{
+  "name": "known-id",
+  "input": "3509ad8b1f0c491d1c19c1db279de54e60b1da6d969886509a59a1eb0a630c61",
+  "expectedStatus": 200,
+  "expectedBody": {
+    "exists": true,
+    "tier": "gifted"
+  }
+}
