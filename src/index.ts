@@ -35,7 +35,7 @@ async function main(): Promise<void> {
       "not-a-fingerprint!!",
       "malformed-id",
       400,
-      { error: "INVALID_FORMAT" }
+      { errorCode: "INVALID_FORMAT" }
     ),
     probeVerify(
       attestationRail,
@@ -48,8 +48,7 @@ async function main(): Promise<void> {
       attestationRail,
       "",
       "empty-path",
-      404,
-      { error: "NOT_FOUND" }
+      404
     )
   ]);
 

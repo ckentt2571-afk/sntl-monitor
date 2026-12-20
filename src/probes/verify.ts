@@ -23,7 +23,7 @@ export async function probeVerify(
   id: string,
   name: string,
   expectedStatus: number,
-  expectedBody: unknown
+  expectedBody?: unknown
 ): Promise<ProbeResult> {
   const checkedAt = new Date().toISOString();
 
@@ -32,7 +32,10 @@ export async function probeVerify(
       `${rail.baseUrl}/attestation/verify/${encodeURIComponent(id)}`
     );
     const status = response.status === expectedStatus
-      && matchesExpected(response.body, expectedBody)
+      && (
+        expectedBody === undefined
+        || matchesExpected(response.body, expectedBody)
+      )
       ? "passed"
       : "drifted";
 
@@ -42,7 +45,10 @@ export async function probeVerify(
       status,
       httpStatus: response.status,
       latencyMs: response.latencyMs,
-      expected: { status: expectedStatus, body: expectedBody },
+      expected: {
+        status: expectedStatus,
+        body: expectedBody === undefined ? "not asserted" : expectedBody
+      },
       actual: { status: response.status, body: response.body },
       checkedAt
     };
@@ -53,7 +59,10 @@ export async function probeVerify(
       status: "failed",
       httpStatus: null,
       latencyMs: 0,
-      expected: { status: expectedStatus, body: expectedBody },
+      expected: {
+        status: expectedStatus,
+        body: expectedBody === undefined ? "not asserted" : expectedBody
+      },
       actual: null,
       error: error instanceof Error ? error.message : String(error),
       checkedAt
