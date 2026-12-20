@@ -1,5 +1,17 @@
 # Probe Catalog
 
+## Agent Card discovery
+
+Requests `GET /.well-known/agent-card.json` from every configured rail and
+records the status and latency. The body must be an AgentCard object:
+
+- A2A 1.0 cards require a non-empty `supportedInterfaces` array. Each interface
+  must declare `url`, `protocolBinding`, and `protocolVersion`.
+- Legacy cards with top-level `url`, `protocolVersion`, and
+  `preferredTransport` fields remain accepted during migration.
+- The report summarizes discovery fields and does not copy or execute arbitrary
+  card content.
+
 ## Verify known ID
 
 Calls `GET /attestation/verify/<known-id>` and expects HTTP 200 with
